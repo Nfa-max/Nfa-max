@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f6">
+  <meta name="description" content="MIXX DÉLICE — tableau de bord de gestion de restaurant.">
+  <title>MIXX DÉLICE — Gestion du restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="MIXX DÉLICE, accueil">
+        <span class="brand-mark">M<span>.</span></span>
+        <span class="brand-name">MIXX <strong>DÉLICE</strong><small>ESPACE DE GESTION</small></span>
+      </a>
+
+      <div class="restaurant-switcher">
+        <span class="restaurant-avatar">M</span>
+        <span class="restaurant-info"><strong>MIXX DÉLICE</strong><small>Restaurant principal</small></span>
+        <span class="switch-chevron">⌄</span>
+      </div>
+
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Vue d’ensemble</button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span>Commandes<span class="nav-count" id="order-count">0</span></button>
+        <button class="nav-link" data-page="menu"><span class="nav-icon">▦</span>Carte & menus</button>
+        <button class="nav-link" data-page="stock"><span class="nav-icon">▧</span>Stock & ingrédients<span class="nav-dot"></span></button>
+        <button class="nav-link" data-page="bookings"><span class="nav-icon">▣</span>Réservations</button>
+      </nav>
+
+      <p class="nav-label nav-label-spaced">GESTION</p>
+      <nav class="navigation" aria-label="Gestion">
+        <button class="nav-link" data-page="reports"><span class="nav-icon">⌁</span>Rapports</button>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">✳</span>
+          <strong>Besoin d’aide ?</strong>
+          <p>Notre équipe est là pour vous accompagner.</p>
+          <a href="mailto:bonjour@mixxdelice.fr">Contacter le support <span>→</span></a>
+        </div>
+        <button class="profile-button" aria-label="Profil de Sophie Martin">
+          <span class="profile-avatar">SM</span>
+          <span class="profile-info"><strong>Sophie Martin</strong><small>Administratrice</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumbs"><span>MIXX DÉLICE</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Vue d’ensemble</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="global-search" type="search" placeholder="Rechercher..." aria-label="Rechercher dans cette page">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button notification-button" aria-label="Notifications">♧<span class="notification-indicator"></span></button>
+          <span class="topbar-divider"></span>
+          <span class="today-label" id="today-label"></span>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow" id="greeting">BONJOUR, SOPHIE ✳</p>
+            <h1 id="page-title">Vue d’ensemble</h1>
+            <p class="page-subtitle" id="page-subtitle">Voici ce qui se passe dans votre restaurant aujourd’hui.</p>
+          </div>
+          <button class="button button-primary" id="primary-action"><span>＋</span> Nouvelle commande</button>
+        </section>
+
+        <section class="page-view active" id="view-dashboard" aria-label="Vue d’ensemble">
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Chiffre d’affaires</span><span class="metric-icon green">€</span></div>
+              <div class="metric-value" id="metric-revenue">1 284,50 €</div>
+              <div class="metric-foot"><span class="trend positive">↗ 12,8 %</span><span>vs. semaine dernière</span></div>
+              <div class="metric-sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Commandes du jour</span><span class="metric-icon orange">▤</span></div>
+              <div class="metric-value" id="metric-orders">48</div>
+              <div class="metric-foot"><span class="trend positive">↗ 8,2 %</span><span>vs. semaine dernière</span></div>
+              <div class="metric-sparkline spark-orange"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Panier moyen</span><span class="metric-icon purple">◉</span></div>
+              <div class="metric-value">26,76 €</div>
+              <div class="metric-foot"><span class="trend positive">↗ 3,4 %</span><span>vs. semaine dernière</span></div>
+              <div class="metric-sparkline spark-purple"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Réservations</span><span class="metric-icon blue">▣</span></div>
+              <div class="metric-value">12 <small>à venir</small></div>
+              <div class="metric-foot"><span class="trend neutral">4 nouvelles</span><span>aujourd’hui</span></div>
+              <div class="metric-sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel revenue-panel">
+              <div class="panel-heading">
+                <div><h2>Revenus</h2><p>Suivez les performances de votre restaurant</p></div>
+                <select class="select-control" id="chart-range" aria-label="Période du graphique">
+                  <option value="7">7 derniers jours</option>
+                  <option value="30">30 derniers jours</option>
+                  <option value="90">3 derniers mois</option>
+                </select>
+              </div>
+              <div class="revenue-total"><strong id="chart-total">8 492,30 €</strong><span class="trend positive">↗ 12,8 %</span><span>par rapport à la période précédente</span></div>
+              <div class="chart-wrap">
+                <div class="chart-y-labels"><span>2 000 €</span><span>1 500 €</span><span>1 000 €</span><span>500 €</span><span>0 €</span></div>
+                <div class="chart-area">
+                  <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
+                  <svg class="revenue-chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Graphique des revenus des sept derniers jours">
+                    <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff762f" stop-opacity=".19"/><stop offset="100%" stop-color="#ff762f" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart-fill" d="M0,135 C45,123 55,89 105,103 S165,130 210,93 S270,105 315,76 S370,93 420,57 S480,79 525,54 S585,73 630,36 S675,48 700,17 L700,190 L0,190 Z"/>
+                    <path class="chart-line" d="M0,135 C45,123 55,89 105,103 S165,130 210,93 S270,105 315,76 S370,93 420,57 S480,79 525,54 S585,73 630,36 S675,48 700,17"/>
+                    <circle class="chart-point" cx="700" cy="17" r="5"/>
+                  </svg>
+                  <div class="chart-x-labels"><span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span><span>Ven.</span><span>Sam.</span><span>Dim.</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel popular-panel">
+              <div class="panel-heading"><div><h2>Les plus populaires</h2><p>Vos plats les plus commandés</p></div><button class="text-button" data-navigate="menu">Voir tout <span>→</span></button></div>
+              <div class="popular-list">
+                <div class="popular-item"><span class="food-thumb food-burger">🍔</span><span class="popular-info"><strong>Le Mixx Burger</strong><small>Plats · 124 vendus</small></span><strong class="popular-price">16,50 €</strong></div>
+                <div class="popular-item"><span class="food-thumb food-pasta">🍝</span><span class="popular-info"><strong>Pâtes crémeuses</strong><small>Plats · 98 vendus</small></span><strong class="popular-price">14,00 €</strong></div>
+                <div class="popular-item"><span class="food-thumb food-salad">🥗</span><span class="popular-info"><strong>Salade du jardin</strong><small>Entrées · 76 vendues</small></span><strong class="popular-price">11,50 €</strong></div>
+                <div class="popular-item"><span class="food-thumb food-dessert">🍰</span><span class="popular-info"><strong>Fondant au chocolat</strong><small>Desserts · 64 vendus</small></span><strong class="popular-price">8,00 €</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel orders-panel">
+            <div class="panel-heading">
+              <div><h2>Commandes récentes</h2><p>Les dernières commandes de votre restaurant</p></div>
+              <button class="text-button" data-navigate="orders">Toutes les commandes <span>→</span></button>
+            </div>
+            <div class="table-scroll"><table><thead><tr><th>COMMANDE</th><th>CLIENT</th><th>ARTICLES</th><th>HEURE</th><th>MONTANT</th><th>STATUT</th><th></th></tr></thead><tbody id="recent-orders-body"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-orders" aria-label="Commandes">
+          <article class="panel full-panel">
+            <div class="panel-heading panel-heading-wrap"><div><h2>Toutes les commandes</h2><p>Consultez et suivez les commandes du restaurant.</p></div><div class="table-filters"><select class="select-control" id="order-filter" aria-label="Filtrer par statut"><option value="all">Tous les statuts</option><option value="En préparation">En préparation</option><option value="Prête">Prête</option><option value="Terminée">Terminée</option></select></div></div>
+            <div class="table-scroll"><table><thead><tr><th>COMMANDE</th><th>CLIENT</th><th>ARTICLES</th><th>HEURE</th><th>MONTANT</th><th>STATUT</th><th></th></tr></thead><tbody id="all-orders-body"></tbody></table></div>
+            <div class="empty-state hidden" id="orders-empty">Aucune commande ne correspond à votre recherche.</div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-menu" aria-label="Carte et menus">
+          <div class="section-toolbar"><div><h2>Votre carte</h2><p>Gérez vos plats et leur disponibilité.</p></div><button class="button button-primary" id="add-dish"><span>＋</span> Ajouter un plat</button></div>
+          <div class="menu-category"><h3>Les incontournables <span id="dish-count">4 plats</span></h3><div class="dish-grid" id="dish-grid"></div></div>
+        </section>
+
+        <section class="page-view" id="view-stock" aria-label="Stock et ingrédients">
+          <div class="metrics-grid stock-metrics">
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">Références en stock</span><span class="metric-icon green">▧</span></div><div class="metric-value">24 <small>ingrédients</small></div><div class="metric-foot"><span class="trend positive">Stock suivi</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">À réapprovisionner</span><span class="metric-icon orange">!</span></div><div class="metric-value" id="low-stock-count">3</div><div class="metric-foot"><span class="trend negative">Action nécessaire</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">Valeur du stock</span><span class="metric-icon purple">€</span></div><div class="metric-value">2 845 €</div><div class="metric-foot"><span>Valeur estimée</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">Dernier inventaire</span><span class="metric-icon blue">✓</span></div><div class="metric-value">Aujourd’hui</div><div class="metric-foot"><span>Mis à jour à 09:30</span></div></article>
+          </div>
+          <article class="panel stock-panel"><div class="panel-heading"><div><h2>Inventaire des ingrédients</h2><p>Surveillez les quantités disponibles en cuisine.</p></div><button class="button button-secondary" id="inventory-action">✓ Inventaire vérifié</button></div>
+            <div class="table-scroll"><table><thead><tr><th>INGRÉDIENT</th><th>CATÉGORIE</th><th>QUANTITÉ</th><th>SEUIL MINIMUM</th><th>STATUT</th><th></th></tr></thead><tbody id="stock-body"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-bookings" aria-label="Réservations">
+          <article class="panel full-panel"><div class="panel-heading panel-heading-wrap"><div><h2>Réservations à venir</h2><p>Retrouvez les réservations de la journée.</p></div><button class="button button-primary" id="add-booking"><span>＋</span> Nouvelle réservation</button></div>
+            <div class="table-scroll"><table><thead><tr><th>CLIENT</th><th>DATE</th><th>HEURE</th><th>PERSONNES</th><th>CONTACT</th><th>STATUT</th></tr></thead><tbody id="bookings-body"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page-view" id="view-reports" aria-label="Rapports">
+          <div class="report-welcome"><span class="report-icon">⌁</span><div><h2>Les performances de MIXX DÉLICE</h2><p>Un aperçu de votre activité pour vous aider à prendre les bonnes décisions.</p></div></div>
+          <div class="metrics-grid"><article class="metric-card"><div class="metric-top"><span class="metric-label">Revenu cette semaine</span><span class="metric-icon green">€</span></div><div class="metric-value">8 492,30 €</div><div class="metric-foot"><span class="trend positive">↗ 12,8 %</span><span>vs. semaine passée</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Commandes cette semaine</span><span class="metric-icon orange">▤</span></div><div class="metric-value">317</div><div class="metric-foot"><span class="trend positive">↗ 8,2 %</span><span>vs. semaine passée</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Meilleur jour</span><span class="metric-icon purple">✦</span></div><div class="metric-value">Samedi</div><div class="metric-foot"><span>1 846 € de chiffre d’affaires</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Taux de satisfaction</span><span class="metric-icon blue">♡</span></div><div class="metric-value">4,8 <small>/ 5</small></div><div class="metric-foot"><span>Sur la base de 126 avis</span></div></article></div>
+          <article class="panel report-note"><h2>Un restaurant qui grandit</h2><p>Votre chiffre d’affaires est en hausse cette semaine. Le Mixx Burger reste votre plat préféré. Continuez sur cette lancée !</p></article>
+        </section>
+
+        <section class="page-view" id="view-settings" aria-label="Paramètres">
+          <article class="panel settings-panel"><div class="panel-heading"><div><h2>Paramètres du restaurant</h2><p>Les informations affichées dans votre espace de gestion.</p></div></div>
+            <form id="settings-form" class="settings-form">
+              <label>Nom du restaurant<input type="text" name="restaurant" value="MIXX DÉLICE" required></label>
+              <label>Nom de l’administrateur<input type="text" name="manager" value="Sophie Martin" required></label>
+              <label>Adresse e-mail de contact<input type="email" name="email" value="bonjour@mixxdelice.fr" required></label>
+              <label>Adresse du restaurant<input type="text" name="address" value="12 rue des Délices, Paris" required></label>
+              <div class="settings-footer"><span id="settings-message" role="status"></span><button class="button button-primary" type="submit">Enregistrer les modifications</button></div>
+            </form>
+          </article>
+        </section>
+      </div>
+      <footer class="page-footer"><span>© <span id="year"></span> MIXX DÉLICE</span><span>Fait avec <b>♥</b> pour les amoureux de bonne cuisine</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">MIXX DÉLICE</p><h2 id="modal-title">Nouvelle commande</h2></div><button class="modal-close" id="modal-close" aria-label="Fermer">×</button></div>
+      <form id="order-form">
+        <label>Nom du client<input name="customer" type="text" placeholder="Ex. Camille Dupont" required maxlength="60"></label>
+        <label>Plat commandé<select name="item" id="order-item" required><option value="Le Mixx Burger">Le Mixx Burger</option><option value="Pâtes crémeuses">Pâtes crémeuses</option><option value="Salade du jardin">Salade du jardin</option><option value="Fondant au chocolat">Fondant au chocolat</option></select></label>
+        <div class="form-row"><label>Montant (€)<input name="amount" type="number" min="0.01" max="99999" step="0.01" placeholder="16,50" required></label><label>Type<select name="type"><option value="Sur place">Sur place</option><option value="À emporter">À emporter</option><option value="Livraison">Livraison</option></select></label></div>
+        <button class="button button-primary modal-submit" type="submit">Créer la commande <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="entry-modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">MIXX DÉLICE</p><h2 id="entry-modal-title"></h2></div><button class="modal-close" id="entry-modal-close" aria-label="Fermer">×</button></div>
+      <form id="entry-form"></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
